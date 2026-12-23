@@ -148,7 +148,7 @@ public final class Util {
     public static long getDateTime(byte[] sector, int pos) {
         int i = pos - 1;
         Calendar cal = Calendar.getInstance();
-        cal.set(Calendar.YEAR, 1900 + sector[i]);
+        cal.set(Calendar.YEAR, 1900 + (sector[i] & 0xff));
         cal.set(Calendar.MONTH, sector[i + 1] - 1);
         cal.set(Calendar.DATE, sector[i + 2]);
         cal.set(Calendar.HOUR_OF_DAY, sector[i + 3]);
